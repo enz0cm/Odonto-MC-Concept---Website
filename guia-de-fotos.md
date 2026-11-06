@@ -49,7 +49,7 @@ Esses são **nomes de destino sugeridos**, não uma lista de arquivos já entreg
 ## Incorporar uma fotografia
 
 1. Copie o arquivo real para o diretório da unidade ou finalidade correta.
-2. Abra `index.html` e encontre `const MEDIA`. Cada entrada corresponde a um espaço marcado por `data-media`, como `hero`, `recepcao`, `consultorio`, `espera`, `apoio`, `claudiney` e `tatiana`.
+2. Abra `index.html` e encontre `const MEDIA`. Cada entrada corresponde a um espaço marcado por `data-media`, como `hero`, `jardim-recepcao`, `jardim-espera`, `jardim-consultorio`, `jardim-apoio`, `yervant-recepcao`, `yervant-espera`, `yervant-consultorio`, `yervant-apoio`, `claudiney` e `tatiana`. Como os nomes da galeria têm hífen, acesse-os por colchetes: `MEDIA['jardim-recepcao']`.
 3. Informe no campo `src` um caminho **relativo** que exista, como `assets/images/jardim-consorcio/recepcao-balcao.jpg`.
 4. Descreva o conteúdo no `alt`, sem inventar instalações, equipamentos ou pessoas. Confirme a legenda e a unidade.
 5. Ajuste `position` para enquadrar o ponto importante da imagem, por exemplo `50% 50%` ou `50% 35%`. Esse valor corresponde a `object-position`.
@@ -73,12 +73,31 @@ O cadastro `MEDIA` facilita a manutenção da versão de desenvolvimento. Ao inc
 >
 ```
 
-Insira o elemento dentro de `.media-slot`, remova o bloco `.media-placeholder` e acrescente `has-media` à classe do espaço. Use as dimensões reais da imagem e preserve a legenda. O carregador ignora espaços que já contêm imagem ou vídeo, evitando duplicação. Na imagem principal do hero, use carregamento imediato e `fetchpriority="high"`; não use `loading="lazy"`. Remova a descrição de pendência quando o arquivo estiver incorporado e verificado. Para a logo, substitua o conteúdo de `[data-logo-slot]` pelo arquivo real com `object-fit: contain`, preservando toda a marca; não ative simultaneamente a substituição dinâmica em `MEDIA.logo`. Não há um espaço de foto Yervant no HTML atual; a unidade é apresentada pelos seus dados. Adicione uma figura nessa unidade somente quando existir material confirmado.
+Insira o elemento dentro de `.media-slot`, remova o bloco `.media-placeholder` e acrescente `has-media` à classe do espaço. Use as dimensões reais da imagem e preserve a legenda. O carregador reutiliza imagens já presentes no espaço, evitando duplicação. Na imagem principal do hero, use carregamento imediato e `fetchpriority="high"`; não use `loading="lazy"`. Remova a descrição de pendência quando o arquivo estiver incorporado e verificado.
+
+Para o hero estático sem JavaScript, adicione manualmente `has-background` à seção `.hero` após incorporar a imagem real e deixe `MEDIA.hero.src` vazio para não duplicar a gestão da mídia.
+
+Para a logo, inclua `<img class="brand-image" ...>` com caminho real e texto alternativo dentro dos dois elementos `[data-logo-slot]`, no cabeçalho e no rodapé, preservando toda a marca com `object-fit: contain`. Mantenha `MEDIA.logo.src` vazio nessa opção estática. Na opção dinâmica, cadastre `MEDIA.logo.src`: o mesmo arquivo é carregado nos dois espaços apenas quando a imagem carrega com sucesso. Não é necessária uma versão invertida da marca, pois ambos os fundos são claros.
+
+Os espaços da galeria de Yervant Kissajikian permanecem identificados como pendentes até a chegada de fotografias confirmadas dessa unidade; não use uma imagem de Jardim Consórcio para preencher esses espaços.
+
+## Duas galerias, navegação compartilhada
+
+Cada painel usa `.unit-carousel` com `data-gallery-unit` identificando a unidade. Cada ambiente é uma `.gallery-slide` com `data-slide` de `0` a `3`. Os controles manuais e os indicadores `data-gallery-step` mantêm o mesmo índice nos dois painéis; não há avanço automático.
+
+| Índice | Jardim Consórcio | Yervant Kissajikian |
+| --- | --- | --- |
+| 0 | `jardim-recepcao` | `yervant-recepcao` |
+| 1 | `jardim-espera` | `yervant-espera` |
+| 2 | `jardim-consultorio` | `yervant-consultorio` |
+| 3 | `jardim-apoio` | `yervant-apoio` |
+
+A existência de um espaço preparado não comprova um ambiente físico da unidade. Após receber arquivos reais, confira e ajuste o `alt` e a legenda para descrever apenas o que a fotografia mostra. Não é necessário substituir os controles para trocar a mídia; preserve a sequência e a identificação do painel. Sem JavaScript, as informações dos ambientes permanecem acessíveis, sem depender dos botões de navegação.
 
 ## Uso das fotos provisórias
 
-- **Hero:** a recepção de Jardim Consórcio é candidata, com legenda identificando a unidade. Avalie a proporção antes de recortar, pois há marcas e elementos importantes no ambiente.
-- **Ambientes:** recepção, sala de espera, consultório e apoio/café ficam agrupados como Jardim Consórcio. Apresente a identificação de forma legível.
+- **Hero:** a recepção de Jardim Consórcio é candidata, com legenda identificando a unidade. Com o arquivo real, a mídia ocupa o fundo de toda a área visual do hero. Avalie a proporção antes de recortar, pois há marcas e elementos importantes no ambiente. Ajuste `position` para preservar o ponto principal em cada tela e mantenha contraste suficiente para o texto. Sem arquivo, permanece a apresentação editorial com placeholder identificado, sem simular uma fotografia.
+- **Ambientes:** os painéis de Jardim Consórcio e Yervant Kissajikian têm identificação própria e navegação manual sincronizada. A ordem das posições é recepção, sala de espera, consultório e outro ambiente; em Jardim Consórcio, o último é apoio/café. Em Yervant, a quarta posição continua como ambiente a confirmar e não representa a existência de um espaço de café. As fotos disponíveis apenas como referência pertencem a Jardim Consórcio; os espaços de Yervant continuam identificados como pendentes até receber arquivos reais dessa unidade. A navegação não autoriza repetir as fotos de um endereço no outro.
 - **Tratamentos:** um ambiente real pode acompanhar editorialmente os textos; sua presença não comprova equipamento, técnica específica ou resultado clínico.
 - **Yervant Kissajikian:** aguarde uma foto confirmada dessa unidade. Não reutilize uma foto de Jardim Consórcio para representar o endereço.
 - **Equipe:** use retratos reais e autorizados de cada pessoa. Não associe um nome a uma foto sem confirmação.
@@ -100,9 +119,9 @@ O hero deve permanecer completo como fotografia. Não há controles de reproduç
 Quando houver o arquivo:
 
 1. Guarde-o em `assets/videos/` com nome descritivo e unidade confirmada.
-2. Cadastre o caminho em `MEDIA.hero.video` e uma fotografia real de capa em `MEDIA.hero.poster`, conforme a configuração do `index.html`.
+2. Cadastre o caminho em `MEDIA.hero.video` e uma fotografia real de capa em `MEDIA.hero.poster`, conforme a configuração do `index.html`. O vídeo só inicia após a imagem carregar e quando o hero estiver visível; a imagem continua sendo a alternativa em caso de erro.
 3. Preserve uma imagem em `MEDIA.hero.src` para a alternativa estática.
-4. Use controles de vídeo reais, carregamento moderado e sem áudio automático. Não é necessário reproduzir automaticamente.
+4. O suporte prevê reprodução automática muda, em repetição e na própria página (`muted`, `autoplay`, `loop`, `playsinline`), sem controles nativos visíveis. Preserve o botão próprio acessível de pausar/retomar: ele permite interromper o movimento e só aparece quando há vídeo real carregado. Não o substitua por um botão decorativo. Se a reprodução automática for bloqueada pelo navegador, mantenha a imagem de capa e permita iniciar pelo controle disponível.
 5. Com `prefers-reduced-motion: reduce`, preserve a imagem estática. Não faça o download do vídeo apenas para ocultá-lo depois.
 6. Caso o vídeo futuro tenha fala ou informação essencial, inclua legendas e alternativa textual correspondentes.
 
@@ -122,7 +141,9 @@ Após a substituição, confira:
 - Legendas e textos alternativos coerentes com o conteúdo real.
 - Nenhuma foto de uma unidade atribuída à outra.
 - Nenhuma marca, rosto ou informação essencial cortada indevidamente.
-- Boa apresentação também sem JavaScript.
+- Boa apresentação também sem JavaScript, com acesso às duas unidades e às informações essenciais da galeria.
+- Navegação manual sincronizada dos painéis e estados dos indicadores acessíveis por teclado.
+- Botão acessível de pausar/retomar quando houver vídeo e imagem estática com preferência por movimento reduzido.
 - ZIP atualizado com todos os arquivos utilizados e suas licenças, mantendo caminhos relativos.
 
 O domínio final e as URLs públicas de imagem para compartilhamento social ainda precisam ser confirmados. A incorporação da logo e das fotografias essenciais faz parte da revisão anterior à publicação; esta etapa não publica o site.

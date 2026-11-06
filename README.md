@@ -16,11 +16,11 @@ Site institucional estático em português, com as unidades Jardim Consórcio e 
 
 Também é possível usar a extensão Live Server do VS Code. A extensão é opcional. Nenhuma dessas ações publica o site.
 
-O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagram e mapas precisam de conexão. Os mapas são carregados sob demanda; os links de rota continuam disponíveis independentemente deles.
+O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagram e mapas precisam de conexão. Os mapas de cada endereço aparecem incorporados e usam carregamento nativo adiado (`loading="lazy"`). Os links de rota continuam disponíveis se os mapas não carregarem. Por serem serviços externos, os mapas podem iniciar conexões com o Google ao se aproximarem da área visível.
 
 ## Direção visual e experiência
 
-Base creme `#F5ECDD`, azul-petróleo `#0B4253` e terracota `#B5552B`. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas.
+Base creme `#F5ECDD`, azul-petróleo `#0B4253` e terracota `#B5552B`. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. A terracota tem presença em focos e detalhes de interação. Com uma foto real cadastrada, o hero usa a imagem em toda a área visual; enquanto o arquivo estiver pendente, mantém a composição editorial com identificação honesta da mídia ausente.
 
 Três escolhas tornam o site específico para esta clínica:
 
@@ -41,12 +41,14 @@ O atendimento informado é particular, sem convênios, de segunda a sexta-feira,
 
 ## Pendências de mídia
 
-Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial, os retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos também não estavam disponíveis como arquivos.
+Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi apresentada visualmente na conversa, mas seu arquivo original também não ficou acessível para cópia. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
 
 Por isso, os espaços correspondentes são identificados na versão de desenvolvimento. Não há fotos de banco de imagens, pessoas ou ambientes gerados, nem tentativa de redesenhar a logo. Os arquivos pendentes e os caminhos sugeridos constam no guia. **A versão com essas pendências essenciais não está pronta para publicação.**
 
 ## Revisão antes de publicar
 
 A entrega desta etapa é local e não publica o site. Após incorporar as mídias reais, revise seus enquadramentos em 375px, 768px e 1440px, a leitura com zoom, os controles por teclado, os links de cada unidade e o conteúdo sem JavaScript. Confirme os dados com a clínica e o domínio final antes de habilitar indexação e URLs definitivas.
+
+As entradas sutis de conteúdo respeitam a preferência por movimento reduzido. O conteúdo permanece disponível caso a animação ou o JavaScript falhe. O suporte a vídeo futuro prevê reprodução automática muda, em repetição, com imagem de capa e botão acessível de pausar/retomar; a preferência por movimento reduzido mantém a fotografia estática. Não há vídeo incluído nesta entrega.
 
 Um pedido no WhatsApp solicita atendimento: não representa confirmação automática de consulta. Não há formulário, rastreadores ou coleta própria de dados nesta versão. Serviços externos seguem as regras de seus fornecedores.

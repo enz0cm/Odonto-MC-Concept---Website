@@ -11,7 +11,7 @@
       "descricao": "Logo oficial visível na conversa, sem arquivo copiável. Preserve o original e sua extensão; não redesenhar."
     },
     {
-      "id": "recepcao",
+      "id": "jardim-recepcao",
       "finalidade": "ambiente",
       "unidade_confirmada": "Jardim Consórcio",
       "caminho_proposto": "assets/images/jardim-consorcio/recepcao-balcao.jpg",
@@ -20,7 +20,7 @@
       "descricao": "Recepção com balcão e painel de madeira."
     },
     {
-      "id": "apoio",
+      "id": "jardim-apoio",
       "finalidade": "ambiente",
       "unidade_confirmada": "Jardim Consórcio",
       "caminho_proposto": "assets/images/jardim-consorcio/ambiente-apoio-cafe.jpg",
@@ -29,7 +29,7 @@
       "descricao": "Ambiente de apoio/café."
     },
     {
-      "id": "consultorio",
+      "id": "jardim-consultorio",
       "finalidade": "ambiente",
       "unidade_confirmada": "Jardim Consórcio",
       "caminho_proposto": "assets/images/jardim-consorcio/consultorio-luz-natural.jpg",
@@ -38,7 +38,7 @@
       "descricao": "Consultório com entrada de luz natural."
     },
     {
-      "id": "espera",
+      "id": "jardim-espera",
       "finalidade": "ambiente",
       "unidade_confirmada": "Jardim Consórcio",
       "caminho_proposto": "assets/images/jardim-consorcio/sala-de-espera-parede-azul.jpg",
@@ -47,13 +47,40 @@
       "descricao": "Sala de espera com parede azul."
     },
     {
-      "id": "yervant",
+      "id": "yervant-recepcao",
       "finalidade": "ambiente",
       "unidade_confirmada": "Yervant Kissajikian",
       "caminho_proposto": "assets/images/yervant-kissajikian/recepcao.jpg",
       "status": "nao_fornecido",
       "arquivo_incluido": false,
-      "descricao": "Foto identificada desta unidade ainda não fornecida; não reutilizar fotos de Jardim Consórcio."
+      "descricao": "Recepção: aguarda fotografia identificada desta unidade. Não reutilizar fotos de Jardim Consórcio."
+    },
+    {
+      "id": "yervant-espera",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Yervant Kissajikian",
+      "caminho_proposto": "assets/images/yervant-kissajikian/espera.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Sala de espera: aguarda fotografia identificada desta unidade. Não reutilizar fotos de Jardim Consórcio."
+    },
+    {
+      "id": "yervant-consultorio",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Yervant Kissajikian",
+      "caminho_proposto": "assets/images/yervant-kissajikian/consultorio.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Consultório: aguarda fotografia identificada desta unidade. Não reutilizar fotos de Jardim Consórcio."
+    },
+    {
+      "id": "yervant-apoio",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Yervant Kissajikian",
+      "caminho_proposto": "assets/images/yervant-kissajikian/outro-ambiente.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Outro ambiente a identificar após receber a fotografia; não pressupõe espaço de café. Não reutilizar fotos de Jardim Consórcio."
     },
     {
       "id": "claudiney",
@@ -73,5 +100,14 @@
       "arquivo_incluido": false,
       "descricao": "Dra. Tatiana de Castilho — CRO/SP 71223; atende nas duas unidades."
     }
-  ]
+  ],
+  "galeria": {
+    "ordem_indices": [
+      "recepcao",
+      "espera",
+      "consultorio",
+      "apoio"
+    ],
+    "observacao": "Índice compartilhado 0–3 nos dois painéis. A quarta posição de Yervant é outro ambiente a confirmar, não uma confirmação de café."
+  }
 }
