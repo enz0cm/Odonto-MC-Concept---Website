@@ -10,7 +10,7 @@ Este documento acompanha a versão de desenvolvimento. Os espaços de mídia est
 | Ambiente de apoio/café | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
 | Consultório com luz natural | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
 | Sala de espera com parede azul | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
-| Logo oficial Odonto MC Concept | Marca | Visível na conversa; original não acessível para cópia |
+| Logo oficial Odonto MC Concept | Marca | Incluída: JPEG original 1024×1024 do ZIP |
 | Retrato do Dr. Claudiney Alves Martins | Equipe | Não fornecido |
 | Retrato da Dra. Tatiana de Castilho | Equipe | Não fornecido |
 | Ambientes da unidade Yervant Kissajikian | Yervant Kissajikian | Não fornecidos |
@@ -26,7 +26,7 @@ Use nomes descritivos em minúsculas, sem espaços ou acentos. Preserve os origi
 assets/
   images/
     marca/
-      odonto-mc-concept-logo.svg
+      odonto-mc-concept-logo.jpg
     jardim-consorcio/
       recepcao-balcao.jpg
       ambiente-apoio-cafe.jpg
@@ -44,7 +44,7 @@ assets/
     [fontes e licenças incluídas na implementação]
 ```
 
-Esses são **nomes de destino sugeridos**, não uma lista de arquivos já entregues. Se a logo original vier em PNG ou outro formato adequado, mantenha a extensão real e ajuste sua referência. Não converta ou redesenhe a marca apenas para corresponder ao exemplo.
+A logo JPEG está incluída; os nomes das fotografias são **destinos sugeridos**, não arquivos já entregues. Se a logo original vier em PNG ou outro formato adequado, mantenha a extensão real e ajuste sua referência. Não converta ou redesenhe a marca apenas para corresponder ao exemplo.
 
 ## Incorporar uma fotografia
 
@@ -79,7 +79,7 @@ Para o hero estático sem JavaScript, adicione manualmente `has-background` à s
 
 Para a logo, inclua `<img class="brand-image" ...>` com caminho real e texto alternativo dentro dos dois elementos `[data-logo-slot]`, no cabeçalho e no rodapé, preservando toda a marca com `object-fit: contain`. Mantenha `MEDIA.logo.src` vazio nessa opção estática. Na opção dinâmica, cadastre `MEDIA.logo.src`: o mesmo arquivo é carregado nos dois espaços apenas quando a imagem carrega com sucesso. Não é necessária uma versão invertida da marca, pois ambos os fundos são claros.
 
-Os espaços da galeria de Yervant Kissajikian permanecem identificados como pendentes até a chegada de fotografias confirmadas dessa unidade; não use uma imagem de Jardim Consórcio para preencher esses espaços.
+Os espaços da galeria usam arte abstrata temporária; a ausência das fotografias de Yervant está registrada no inventário até a chegada de arquivos confirmados; não use uma imagem de Jardim Consórcio para preencher esses espaços.
 
 ## Duas galerias, navegação compartilhada
 
@@ -96,7 +96,7 @@ A existência de um espaço preparado não comprova um ambiente físico da unida
 
 ## Uso das fotos provisórias
 
-- **Hero:** a recepção de Jardim Consórcio é candidata, com legenda identificando a unidade. Com o arquivo real, a mídia ocupa o fundo de toda a área visual do hero. Avalie a proporção antes de recortar, pois há marcas e elementos importantes no ambiente. Ajuste `position` para preservar o ponto principal em cada tela e mantenha contraste suficiente para o texto. Sem arquivo, permanece a apresentação editorial com placeholder identificado, sem simular uma fotografia.
+- **Hero:** a recepção de Jardim Consórcio é candidata, com legenda identificando a unidade. Com o arquivo real, a mídia ocupa o fundo de toda a área visual do hero. Avalie a proporção antes de recortar, pois há marcas e elementos importantes no ambiente. Ajuste `position` para preservar o ponto principal em cada tela e mantenha contraste suficiente para o texto. Sem arquivo, o hero mantém fundo abstrato em CSS em toda a largura, com o mesmo enquadramento de texto e sobreposição. Não há simulação de fotografia.
 - **Ambientes:** os painéis de Jardim Consórcio e Yervant Kissajikian têm identificação própria e navegação manual sincronizada. A ordem das posições é recepção, sala de espera, consultório e outro ambiente; em Jardim Consórcio, o último é apoio/café. Em Yervant, a quarta posição continua como ambiente a confirmar e não representa a existência de um espaço de café. As fotos disponíveis apenas como referência pertencem a Jardim Consórcio; os espaços de Yervant continuam identificados como pendentes até receber arquivos reais dessa unidade. A navegação não autoriza repetir as fotos de um endereço no outro.
 - **Tratamentos:** um ambiente real pode acompanhar editorialmente os textos; sua presença não comprova equipamento, técnica específica ou resultado clínico.
 - **Yervant Kissajikian:** aguarde uma foto confirmada dessa unidade. Não reutilize uma foto de Jardim Consórcio para representar o endereço.
@@ -146,4 +146,6 @@ Após a substituição, confira:
 - Botão acessível de pausar/retomar quando houver vídeo e imagem estática com preferência por movimento reduzido.
 - ZIP atualizado com todos os arquivos utilizados e suas licenças, mantendo caminhos relativos.
 
-O domínio final e as URLs públicas de imagem para compartilhamento social ainda precisam ser confirmados. A incorporação da logo e das fotografias essenciais faz parte da revisão anterior à publicação; esta etapa não publica o site.
+O domínio final e as URLs públicas de imagem para compartilhamento social ainda precisam ser confirmados. A incorporação das fotografias essenciais faz parte da revisão anterior à publicação; esta etapa não publica o site.
+
+A logo já está integrada por HTML estático nos dois espaços `[data-logo-slot]`. O arquivo .jfif recebido é um JPEG; a cópia .jpg tem os mesmos bytes, sem recorte, redesenho ou mudança de cor. Não substitua os elementos por texto. As composições CSS nas galerias são abstratas e decorativas: não representam a arquitetura real de nenhuma unidade.

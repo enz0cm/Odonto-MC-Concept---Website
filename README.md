@@ -20,7 +20,7 @@ O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagra
 
 ## Direção visual e experiência
 
-Base creme `#F5ECDD`, azul-petróleo `#0B4253` e terracota `#B5552B`. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. A terracota tem presença em focos e detalhes de interação. Com uma foto real cadastrada, o hero usa a imagem em toda a área visual; enquanto o arquivo estiver pendente, mantém a composição editorial com identificação honesta da mídia ausente.
+Base creme `#F5ECDD`, azul-petróleo `#0B4253` e terracota `#B5552B`. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. A terracota tem presença em focos e detalhes de interação. O hero ocupa toda a largura desde já: usa arte abstrata em CSS enquanto a fotografia não chega, e recebe a imagem real no mesmo espaço sem reconstrução. Uma sobreposição em gradiente preserva o contraste. A galeria usa composições abstratas temporárias, sem simular instalações.
 
 Três escolhas tornam o site específico para esta clínica:
 
@@ -41,9 +41,9 @@ O atendimento informado é particular, sem convênios, de segunda a sexta-feira,
 
 ## Pendências de mídia
 
-Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi apresentada visualmente na conversa, mas seu arquivo original também não ficou acessível para cópia. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
+Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi recebida em ZIP e está incorporada no cabeçalho e rodapé, inclusive sem JavaScript. O JPEG original foi preservado byte a byte em `assets/images/marca/odonto-mc-concept-logo.jpg`. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
 
-Por isso, os espaços correspondentes são identificados na versão de desenvolvimento. Não há fotos de banco de imagens, pessoas ou ambientes gerados, nem tentativa de redesenhar a logo. Os arquivos pendentes e os caminhos sugeridos constam no guia. **A versão com essas pendências essenciais não está pronta para publicação.**
+As galerias usam artes abstratas temporárias e legendas de ambiente; o inventário registra as fotografias ainda ausentes. Não há fotos de banco de imagens, pessoas ou ambientes gerados, nem tentativa de redesenhar a logo. Os arquivos pendentes e os caminhos sugeridos constam no guia. **A versão com essas pendências essenciais não está pronta para publicação.**
 
 ## Revisão antes de publicar
 
@@ -52,3 +52,7 @@ A entrega desta etapa é local e não publica o site. Após incorporar as mídia
 As entradas sutis de conteúdo respeitam a preferência por movimento reduzido. O conteúdo permanece disponível caso a animação ou o JavaScript falhe. O suporte a vídeo futuro prevê reprodução automática muda, em repetição, com imagem de capa e botão acessível de pausar/retomar; a preferência por movimento reduzido mantém a fotografia estática. Não há vídeo incluído nesta entrega.
 
 Um pedido no WhatsApp solicita atendimento: não representa confirmação automática de consulta. Não há formulário, rastreadores ou coleta própria de dados nesta versão. Serviços externos seguem as regras de seus fornecedores.
+
+## Movimento
+
+O hero tem entrada sequencial do título, subtítulo e ações. A Clínica, galeria, tratamentos, equipe, unidades, FAQ e agendamento usam revelações por IntersectionObserver e Web Animations; menu, navegação ativa, botões e indicadores têm feedback próprio. Nenhum conteúdo depende de uma animação para ficar visível. `prefers-reduced-motion` desativa as entradas, o indicador de rolagem e o vídeo automático. Para ver os movimentos, abra `index.html` no navegador; PNGs de prévia são estáticos.

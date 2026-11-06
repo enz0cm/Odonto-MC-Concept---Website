@@ -1,35 +1,27 @@
-# Validação — refinamentos da versão de desenvolvimento
+# Validação — redesign visual e logo oficial
 
-Rodada de 6 de novembro de 2026. Testes executados em Chromium headless com servidor HTTP local; não há framework, compilação ou dependências a instalar no projeto. A aplicação continua sendo um único `index.html` com estilos e JavaScript inline.
+Testes executados em Chromium headless com servidor HTTP local. Não há framework ou etapa de build: a aplicação continua em `index.html`, com estilos e JavaScript inline e fontes locais.
 
-## Verificações executadas
+## Executado nesta rodada
 
-- Bateria principal: **110 verificações automatizadas aprovadas**. Inclui documentos/links/JSON-LD, recursos locais, nomes e dados confirmados, conteúdo preservado, menu, diálogo e mensagens de WhatsApp.
-- Layout em **375, 768 e 1440px**: sem rolagem horizontal. Texto ampliado a **200%** nas três larguras também sem transbordamento. O nome da marca pode quebrar de linha para preservar a leitura com texto ampliado.
-- Dois painéis de galeria, quatro etapas correspondentes e um índice compartilhado. Setas, indicadores e teclas direcionais atualizam os dois painéis juntos. Verificado retorno da última para a primeira etapa e ausência de avanço automático.
-- Sem JavaScript: oito posições da galeria e informações essenciais continuam disponíveis; não há controles de carrossel inoperantes. Os mapas são elementos HTML nativos e não dependem de JavaScript da página.
-- Fallback sem `IntersectionObserver` ou Web Animations: conteúdo permanece visível. Com movimento reduzido, não há animações de entrada e o hero usa imagem estática.
-- Foco visível, menu por teclado, Escape e retorno de foco do diálogo; contraste das combinações de texto/fundo revisado automaticamente.
-- Dois mapas diretamente incorporados, com `loading="lazy"`, títulos, endereços completos e proporções reservadas; links externos de rota permanecem disponíveis. Nos testes automatizados, requisições externas foram interceptadas para isolar o site: **a renderização do serviço Google Maps não foi validada de ponta a ponta**.
-- Zero exceções JavaScript e nenhum recurso local ausente nos cenários normais.
+- **110/110 verificações de regressão aprovadas**: dados institucionais, JSON-LD, links e mensagens de WhatsApp, menu, diálogo e foco, dois carrosséis sincronizados, indicadores, mapas lazy e ausência de erros JavaScript/recursos locais ausentes.
+- Responsividade em **375, 768 e 1440px**, inclusive texto a **200%**, sem rolagem horizontal. Corrigida a quebra dos nomes das unidades na galeria com texto ampliado.
+- **18/18 verificações adicionais de design e movimento aprovadas**: hero realmente em largura total nas três telas, fundo cobrindo toda a área, três entradas sequenciais do título, animações em tratamentos/equipe/unidades/FAQ/agendamento, logo original nos dois pontos, ausência de mensagens técnicas nos placeholders do hero e da galeria, conteúdo sem JavaScript e preferência reduzida sem animações ativas.
+- Após o ajuste de fechamento do menu, teste focado aprovado para abertura/fechamento por botão, Escape, retorno de foco e preferência por movimento reduzido, sem exceções.
+- Revisão visual de capturas desktop e mobile do hero e da seção A Clínica. As artes abstratas são decoração temporária, não fotografias ou representações das instalações reais.
+- Logo JPEG 1024×1024 extraída do ZIP e comparada byte a byte com o original. A alteração de extensão `.jfif` para `.jpg` não modificou o conteúdo, as proporções ou as cores. Aplicação estática com `object-fit: contain` no cabeçalho e rodapé; funciona sem JavaScript.
+- Sintaxe JavaScript e `git diff --check` verificados.
 
-## Foto, logo e vídeo
+Os movimentos usam Web Animations e IntersectionObserver sem bibliotecas adicionais. O CSS não esconde conteúdo aguardando uma animação: se JavaScript, Observer ou Web Animations falharem, a leitura permanece disponível. O indicador de rolagem possui animação finita; movimento reduzido desativa essa animação, as entradas e o vídeo automático.
 
-**16 verificações de mídia aprovadas**, usando imagem e WebM sintéticos exclusivamente na memória do navegador e em arquivos temporários de teste, nunca no projeto ou ZIP:
+## Limites e pendências
 
-- Foto principal imediata, `fetchpriority="high"`, enquadramento ajustável e composição de fundo nas três larguras.
-- Logo ausente ou com arquivo inválido mantém identificação de pendência, sem imagem quebrada. Teste adicional com uma imagem de teste confirmou a mesma origem nos dois espaços e `object-fit: contain`. Dimensões reservadas para manter o cabeçalho e o rodapé estáveis.
-- Vídeo de teste realmente decodificado, mudo, em loop, com reprodução automática e sem controles nativos. Botão próprio acessível permite pausar e retomar por teclado.
-- Pausa fora da área visível; mudança para movimento reduzido remove o vídeo e preserva a foto. A preferência reduzida no carregamento inicial não requisita o vídeo.
-- Fotografia sem vídeo não apresenta controle de reprodução fictício.
-- Teste adicional com foto HTTP 404: aviso de pendência visível, nenhuma imagem quebrada, vídeo não requisitado e composição preservada em 375 e 1440px, sem deslocamento atribuído à falha.
+As três capturas mencionadas no briefing não foram anexadas nesta rodada. A revisão partiu da versão existente e das capturas geradas no navegador durante os testes.
 
-Com imagem de teste carregada com atraso, a composição do hero já estava reservada antes do download. Em 375 e 1440px, suas dimensões e a posição da seção seguinte permaneceram iguais antes e depois da foto; nenhuma contribuição de deslocamento de layout foi registrada nessa troca. Isso **não é uma medição de Core Web Vitals em produção**, nem uma garantia de CLS global zero.
+Ainda faltam os arquivos copiáveis das fotografias dos ambientes (inclusive as quatro referências anteriores de Jardim Consórcio), retratos dos profissionais e imagens identificadas de Yervant Kissajikian. Nenhuma fotografia de ambiente ou pessoa foi inventada. O hero e as galerias usam composições abstratas em CSS até que as mídias reais sejam incorporadas. O inventário mantém essas pendências fora do conteúdo público.
 
-## Pendências e limites
+Nenhum vídeo institucional foi fornecido. O suporte anterior a vídeo mudo, loop, pausa acessível e fallback permanece; a qualidade de um vídeo real não foi validada nesta rodada.
 
-A logo e as quatro fotografias de Jardim Consórcio estão visíveis na conversa, mas não foram disponibilizadas como arquivos copiáveis. Não há imagens reais incorporadas. Retratos dos profissionais, fotografias da unidade Yervant Kissajikian e vídeo institucional não foram fornecidos. Todos os espaços estão identificados; nenhuma pessoa, marca ou ambiente foi recriado.
+Nos testes, requisições a serviços externos foram interceptadas: URLs dos mapas e links de rota foram conferidos, mas o Google Maps não foi validado de ponta a ponta. WhatsApp e Instagram tiveram destinos verificados, sem envio de mensagens. A revisão automatizada de contraste não substitui uma auditoria completa com leitor de tela. Não há medição de Core Web Vitals em produção.
 
-Revisar a qualidade, o peso e os enquadramentos com as mídias reais. O teste de vídeo demonstra o funcionamento do componente, não a qualidade de um vídeo institucional ainda ausente.
-
-WhatsApp, Instagram e rotas tiveram URLs e mensagens verificadas, sem envio de mensagens, confirmação de consultas ou teste de disponibilidade dos fornecedores. Não foi feita auditoria completa com leitor de tela ou revisão clínica/jurídica. A versão de desenvolvimento tem pendências de mídia essenciais e não está pronta para publicação.
+O site não foi publicado e ainda precisa da revisão das mídias reais antes da publicação.
