@@ -1,0 +1,77 @@
+{
+  "observacao": "Caminhos propostos; não representam arquivos existentes. As quatro fotografias ambientais visíveis na conversa são provisórias e pertencem à unidade Jardim Consórcio. Nenhum vídeo foi fornecido.",
+  "midias": [
+    {
+      "id": "logo",
+      "finalidade": "marca",
+      "unidade_confirmada": null,
+      "caminho_proposto": "assets/images/marca/odonto-mc-concept-logo.svg",
+      "status": "visivel_na_conversa_sem_arquivo_copiavel",
+      "arquivo_incluido": false,
+      "descricao": "Logo oficial visível na conversa, sem arquivo copiável. Preserve o original e sua extensão; não redesenhar."
+    },
+    {
+      "id": "recepcao",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Jardim Consórcio",
+      "caminho_proposto": "assets/images/jardim-consorcio/recepcao-balcao.jpg",
+      "status": "visivel_na_conversa_sem_arquivo_copiavel",
+      "arquivo_incluido": false,
+      "descricao": "Recepção com balcão e painel de madeira."
+    },
+    {
+      "id": "apoio",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Jardim Consórcio",
+      "caminho_proposto": "assets/images/jardim-consorcio/ambiente-apoio-cafe.jpg",
+      "status": "visivel_na_conversa_sem_arquivo_copiavel",
+      "arquivo_incluido": false,
+      "descricao": "Ambiente de apoio/café."
+    },
+    {
+      "id": "consultorio",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Jardim Consórcio",
+      "caminho_proposto": "assets/images/jardim-consorcio/consultorio-luz-natural.jpg",
+      "status": "visivel_na_conversa_sem_arquivo_copiavel",
+      "arquivo_incluido": false,
+      "descricao": "Consultório com entrada de luz natural."
+    },
+    {
+      "id": "espera",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Jardim Consórcio",
+      "caminho_proposto": "assets/images/jardim-consorcio/sala-de-espera-parede-azul.jpg",
+      "status": "visivel_na_conversa_sem_arquivo_copiavel",
+      "arquivo_incluido": false,
+      "descricao": "Sala de espera com parede azul."
+    },
+    {
+      "id": "yervant",
+      "finalidade": "ambiente",
+      "unidade_confirmada": "Yervant Kissajikian",
+      "caminho_proposto": "assets/images/yervant-kissajikian/recepcao.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Foto identificada desta unidade ainda não fornecida; não reutilizar fotos de Jardim Consórcio."
+    },
+    {
+      "id": "claudiney",
+      "finalidade": "retrato",
+      "unidade_confirmada": null,
+      "caminho_proposto": "assets/images/equipe/dr-claudiney-alves-martins.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Dr. Claudiney Alves Martins — CRO/SP 104466; atende nas duas unidades."
+    },
+    {
+      "id": "tatiana",
+      "finalidade": "retrato",
+      "unidade_confirmada": null,
+      "caminho_proposto": "assets/images/equipe/dra-tatiana-de-castilho.jpg",
+      "status": "nao_fornecido",
+      "arquivo_incluido": false,
+      "descricao": "Dra. Tatiana de Castilho — CRO/SP 71223; atende nas duas unidades."
+    }
+  ]
+}
