@@ -20,7 +20,7 @@ O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagra
 
 ## Direção visual e experiência
 
-Base azul-clara `#F2F8F9`, azul-marinho `#1A3548` e turquesa `#087382`, inspirados na logo. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. O turquesa aparece nos botões, indicadores e detalhes de interação. O hero ocupa toda a largura desde já: usa arte abstrata em CSS enquanto a fotografia não chega, e recebe a imagem real no mesmo espaço sem reconstrução. Uma sobreposição em gradiente preserva o contraste. A galeria usa composições abstratas temporárias, sem simular instalações.
+Base azul-clara `#F2F8F9`, azul-marinho `#1A3548` e turquesa `#087382`, inspirados na logo. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. O turquesa aparece nos botões, indicadores e detalhes de interação. O hero usa a fotografia da recepção do Jardim Consórcio, com enquadramento responsivo e gradiente para a leitura. Cada unidade tem sua própria galeria, com setas, gesto de deslizar e ampliação da foto.
 
 Três escolhas tornam o site específico para esta clínica:
 
@@ -39,15 +39,15 @@ Para editar textos, procure a seção correspondente no HTML. Dados das unidades
 
 O atendimento informado é particular, sem convênios, de segunda a sexta-feira, das 8h às 19h. Dr. Claudiney Alves Martins — CRO/SP 104466 e Dra. Tatiana de Castilho — CRO/SP 71223 atendem nas duas unidades. A clínica tem **mais de 20 anos de história**.
 
-## Pendências de mídia
+## Fotos e marca
 
-Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi recebida em `images.zip` e está incorporada no cabeçalho e rodapé, inclusive sem JavaScript. O JPEG original foi preservado byte a byte em `assets/images/marca/odonto-martins-castilho-logo.jpg`. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
+A galeria inclui sete fotos de Jardim Consórcio e quatro de Yervant Kissajikian. Os arquivos enviados foram convertidos para WebP. A foto da recepção de Jardim Consórcio é usada no hero e na primeira posição da galeria dessa unidade. O inventário registra o arquivo de origem de cada foto.
 
-As galerias usam artes abstratas temporárias e legendas de ambiente; o inventário registra as fotografias ainda ausentes. Não há fotos de banco de imagens, pessoas ou ambientes gerados, nem tentativa de redesenhar a logo. Os arquivos pendentes e os caminhos sugeridos constam no guia. **A versão com essas pendências essenciais não está pronta para publicação.**
+A logo de `images.zip` é a mesma no cabeçalho e no rodapé. O JPEG original foi preservado byte a byte em `assets/images/marca/odonto-martins-castilho-logo.jpg`. Os espaços da equipe estão preparados para receber os retratos dos profissionais. O hero aceita vídeo quando houver uma gravação da unidade.
 
 ## Revisão antes de publicar
 
-A entrega desta etapa é local e não publica o site. Após incorporar as mídias reais, revise seus enquadramentos em 375px, 768px e 1440px, a leitura com zoom, os controles por teclado, os links de cada unidade e o conteúdo sem JavaScript. Confirme os dados com a clínica e o domínio final antes de habilitar indexação e URLs definitivas.
+A entrega é para revisão. Confirme os dados da clínica, a seleção de imagens e o domínio antes de habilitar a indexação e URLs definitivas. Os testes desta versão estão em `VALIDACAO.md`.
 
 As entradas sutis de conteúdo respeitam a preferência por movimento reduzido. O conteúdo permanece disponível caso a animação ou o JavaScript falhe. O suporte a vídeo futuro prevê reprodução automática muda, em repetição, com imagem de capa e botão acessível de pausar/retomar; a preferência por movimento reduzido mantém a fotografia estática. Não há vídeo incluído nesta entrega.
 

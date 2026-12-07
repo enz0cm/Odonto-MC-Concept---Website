@@ -1,5 +1,14 @@
 # Validação do site
 
+## Fotos das unidades, hero e rodapé
+
+- Sete fotos de Jardim Consórcio e quatro de Yervant Kissajikian conferidas contra os ZIPs, com identificação de origem no inventário. O hero usa o mesmo arquivo da primeira foto de Jardim Consórcio.
+- Chromium em 11 larguras de 320 a 1920 px. As galerias avançam de forma independente por setas, teclado e gesto horizontal. Verificados contador, retorno à primeira foto, ampliação integral, fechamento por Escape e retorno de foco.
+- As 11 fotos ficam disponíveis sem JavaScript. O hero carrega a foto com prioridade e as galerias usam carregamento sob demanda.
+- O contraste mínimo medido nas áreas de texto sobre o hero foi de 4,59:1 nas larguras amostradas. Os cantos da logo continuam da mesma cor do fundo no cabeçalho e no rodapé. O JPEG da marca permanece idêntico.
+- Dados estruturados, tratamentos, profissionais, endereços, telefones, horários e os destinos de WhatsApp e Instagram conferidos em relação à versão anterior. A verificação de links externos foi feita sem abrir os serviços.
+- A navegação manual segue a referência de rotulagem e foco do padrão de carrossel. [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
+
 ## Integração da logo e revisão de A Clínica
 
 - A cor nos cantos do JPEG coincide com a do fundo no cabeçalho e no rodapé em Chromium, inclusive sem JavaScript. O arquivo original permanece byte a byte.
