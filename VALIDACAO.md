@@ -1,5 +1,13 @@
 # Validação do site
 
+## Apresentação da clínica e galeria com miniaturas
+
+- Conferidas as 11 fotos em tamanho inteiro, incluindo retratos e paisagens, na galeria e no visualizador ampliado. As imagens em tamanho original permanecem idênticas aos arquivos WebP da entrega anterior.
+- Chromium em 12 larguras de 320 a 1920 px. Conferidas a troca de abas, a seleção direta por miniatura, a navegação por setas, teclado e gesto horizontal, e a retomada da última foto de cada unidade.
+- Conferidos ampliação com navegação própria, fechamento por Escape, retorno de foco, acesso por link direto à unidade e disponibilidade de todas as fotos sem JavaScript.
+- O texto, as legendas e a navegação foram revisados no desktop e no celular. A escolha de unidade para agendamento continua funcionando.
+- Referências de apresentação e interação. [Galeria com miniaturas do Swiper](https://swiperjs.com/demos#thumbs-gallery) · [PhotoSwipe](https://photoswipe.com/) · [Abas no WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+
 ## Fotos das unidades, hero e rodapé
 
 - Sete fotos de Jardim Consórcio e quatro de Yervant Kissajikian conferidas contra os ZIPs, com identificação de origem no inventário. O hero usa o mesmo arquivo da primeira foto de Jardim Consórcio.

@@ -13,20 +13,23 @@ As fotografias estão em `assets/images/jardim-consorcio/` e `assets/images/yerv
 
 ## Atualizar uma galeria
 
-No `index.html`, cada unidade tem uma seção `.unit-carousel` identificada pelo título. Adicione ou substitua uma figura no `.gallery-stage` da unidade correspondente. O contador usa a quantidade de figuras desse painel, e a legenda vem do `figcaption`.
+No `index.html`, cada unidade tem uma seção `.unit-carousel` identificada pelo título. Adicione ou substitua uma figura no `.gallery-stage` da unidade correspondente. A ordem das figuras define a sequência e o contador. O título e a descrição são lidos do `figcaption`.
 
 ```html
-<figure class="gallery-slide" style="--photo-position:50% 61%">
+<figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/recepcao.webp">
   <img src="assets/images/jardim-consorcio/recepcao.webp"
        alt="Balcão branco e painel de madeira com a marca Odonto Martins Castilho, na unidade Jardim Consórcio."
        width="1200" height="1600" loading="lazy" decoding="async">
-  <figcaption>Recepção</figcaption>
+  <figcaption>
+    <strong>Recepção</strong>
+    <span>O balcão claro fica diante do painel de madeira, ao lado da janela.</span>
+  </figcaption>
 </figure>
 ```
 
-Use as dimensões reais do arquivo, texto alternativo descritivo e legenda curta. Ajuste `--photo-position` ao ponto de interesse da foto. A galeria usa um recorte na página e exibe a foto inteira no botão de ampliação. Sem JavaScript, as figuras aparecem em sequência com suas legendas e proporções originais.
+Use as dimensões reais do arquivo, texto alternativo descritivo e uma legenda que ajude a identificar o ambiente. A foto fica inteira na página e na ampliação, mantendo a proporção original. Para a seleção direta, gere uma miniatura WebP proporcional de até 210 px no lado maior e informe o caminho em `data-thumbnail`.
 
-As galerias têm setas e contadores independentes. Também aceitam as teclas de direção com foco nos controles e o gesto horizontal sobre a foto em dispositivos de toque. O conteúdo avança apenas por ação do visitante.
+As abas alternam entre as unidades e guardam a última foto vista em cada uma. Setas, teclado e gesto horizontal funcionam no painel e na ampliação. Sem JavaScript, os links levam a cada unidade e todas as figuras aparecem em sequência.
 
 ## Hero
 
@@ -44,5 +47,5 @@ Para adicionar retratos reais e autorizados, coloque os arquivos em `assets/imag
 
 - Confirme a unidade e procure por dados pessoais visíveis antes de distribuir a foto.
 - Use caminhos relativos e nomes descritivos. Preserve os originais fora do pacote do site e otimize os arquivos servidos.
-- Revise o recorte em celular e desktop, o contraste do hero e a ampliação de cada foto.
+- Confira as bordas da imagem inteira em celular e desktop, o contraste do hero e a ampliação de cada foto.
 - Atualize o inventário com a origem e inclua a mídia no ZIP junto ao HTML.

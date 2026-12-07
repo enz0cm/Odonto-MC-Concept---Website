@@ -189,18 +189,18 @@
   "galeria": {
     "ordem_por_unidade": {
       "jardim-consorcio": [
+        "assets/images/jardim-consorcio/escada-jardim.webp",
         "assets/images/jardim-consorcio/recepcao.webp",
         "assets/images/jardim-consorcio/espera-parede-azul.webp",
         "assets/images/jardim-consorcio/espera-poltronas.webp",
         "assets/images/jardim-consorcio/consultorio-bancada-dupla.webp",
         "assets/images/jardim-consorcio/consultorio-janelas.webp",
-        "assets/images/jardim-consorcio/sala-de-atendimento.webp",
-        "assets/images/jardim-consorcio/escada-jardim.webp"
+        "assets/images/jardim-consorcio/sala-de-atendimento.webp"
       ],
       "yervant-kissajikian": [
+        "assets/images/yervant-kissajikian/consultorio-parede-azul.webp",
         "assets/images/yervant-kissajikian/recepcao-corredor.webp",
         "assets/images/yervant-kissajikian/sala-de-espera.webp",
-        "assets/images/yervant-kissajikian/consultorio-parede-azul.webp",
         "assets/images/yervant-kissajikian/consultorio-parede-cinza.webp"
       ]
     },
