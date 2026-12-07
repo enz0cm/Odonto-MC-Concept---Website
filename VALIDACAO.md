@@ -1,4 +1,14 @@
-# Validação — redesign visual e logo oficial
+# Validação do site
+
+## Identidade Odonto Martins Castilho
+
+- Chromium em 320, 375, 768, 851 e 1440 px, sem rolagem horizontal. Menu, carrosséis, FAQ, escolha de unidade, retorno de foco e comportamento sem JavaScript verificados.
+- O JPEG de 447 × 447 px corresponde byte a byte ao arquivo de `images.zip`. A imagem carrega no cabeçalho e no rodapé com e sem JavaScript.
+- Nome conferido no título da página, nos metadados, nos dois registros JSON-LD e nas mensagens de WhatsApp estáticas e geradas pelo diálogo. Telefones, endereços, horários, profissionais e CROs conferidos em relação à versão anterior.
+- Os sete pares medidos de texto e fundo ficaram entre 5,54:1 e 11,88:1. As animações de entrada foram exercitadas e as capturas foram feitas com movimento reduzido.
+- Os destinos externos foram conferidos sem abrir os serviços ou enviar mensagens.
+
+## Redesign visual anterior
 
 Testes executados em Chromium headless com servidor HTTP local. Não há framework ou etapa de build: a aplicação continua em `index.html`, com estilos e JavaScript inline e fontes locais.
 

@@ -1,4 +1,4 @@
-# Guia de fotos e mídias — Odonto MC Concept
+# Guia de fotos e mídias — Odonto Martins Castilho
 
 Este documento acompanha a versão de desenvolvimento. Os espaços de mídia estão preparados para receber arquivos reais sem mudar a estrutura das seções. Fotografia profissional futura é uma evolução do material, não um requisito para continuar construindo o site.
 
@@ -10,7 +10,7 @@ Este documento acompanha a versão de desenvolvimento. Os espaços de mídia est
 | Ambiente de apoio/café | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
 | Consultório com luz natural | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
 | Sala de espera com parede azul | Jardim Consórcio | Visível na conversa; original não acessível para cópia |
-| Logo oficial Odonto MC Concept | Marca | Incluída: JPEG original 1024×1024 do ZIP |
+| Logo oficial Odonto Martins Castilho | Marca | Incluída: JPEG original 447×447 de `images.zip` |
 | Retrato do Dr. Claudiney Alves Martins | Equipe | Não fornecido |
 | Retrato da Dra. Tatiana de Castilho | Equipe | Não fornecido |
 | Ambientes da unidade Yervant Kissajikian | Yervant Kissajikian | Não fornecidos |
@@ -26,7 +26,7 @@ Use nomes descritivos em minúsculas, sem espaços ou acentos. Preserve os origi
 assets/
   images/
     marca/
-      odonto-mc-concept-logo.jpg
+      odonto-martins-castilho-logo.jpg
     jardim-consorcio/
       recepcao-balcao.jpg
       ambiente-apoio-cafe.jpg

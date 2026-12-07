@@ -1,4 +1,4 @@
-# Odonto MC Concept
+# Odonto Martins Castilho
 
 Site institucional estático em português, com as unidades Jardim Consórcio e Yervant Kissajikian, em São Paulo. O conteúdo, os estilos e o JavaScript estão no `index.html`; mídias e fontes ficam em `assets/`. Sem framework, etapa de compilação ou instalação de dependências.
 
@@ -20,7 +20,7 @@ O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagra
 
 ## Direção visual e experiência
 
-Base creme `#F5ECDD`, azul-petróleo `#0B4253` e terracota `#B5552B`. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. A terracota tem presença em focos e detalhes de interação. O hero ocupa toda a largura desde já: usa arte abstrata em CSS enquanto a fotografia não chega, e recebe a imagem real no mesmo espaço sem reconstrução. Uma sobreposição em gradiente preserva o contraste. A galeria usa composições abstratas temporárias, sem simular instalações.
+Base azul-clara `#F2F8F9`, azul-marinho `#1A3548` e turquesa `#087382`, inspirados na logo. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. O turquesa aparece nos botões, indicadores e detalhes de interação. O hero ocupa toda a largura desde já: usa arte abstrata em CSS enquanto a fotografia não chega, e recebe a imagem real no mesmo espaço sem reconstrução. Uma sobreposição em gradiente preserva o contraste. A galeria usa composições abstratas temporárias, sem simular instalações.
 
 Três escolhas tornam o site específico para esta clínica:
 
@@ -41,7 +41,7 @@ O atendimento informado é particular, sem convênios, de segunda a sexta-feira,
 
 ## Pendências de mídia
 
-Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi recebida em ZIP e está incorporada no cabeçalho e rodapé, inclusive sem JavaScript. O JPEG original foi preservado byte a byte em `assets/images/marca/odonto-mc-concept-logo.jpg`. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
+Os quatro ambientes foram apresentados visualmente na conversa, mas os arquivos originais não ficaram disponíveis para copiar ao projeto. São todos da unidade Jardim Consórcio: recepção/balcão, apoio/café, consultório e sala de espera. A logo oficial foi recebida em `images.zip` e está incorporada no cabeçalho e rodapé, inclusive sem JavaScript. O JPEG original foi preservado byte a byte em `assets/images/marca/odonto-martins-castilho-logo.jpg`. Retratos dos profissionais, fotos da unidade Yervant Kissajikian e vídeos não foram fornecidos como arquivos.
 
 As galerias usam artes abstratas temporárias e legendas de ambiente; o inventário registra as fotografias ainda ausentes. Não há fotos de banco de imagens, pessoas ou ambientes gerados, nem tentativa de redesenhar a logo. Os arquivos pendentes e os caminhos sugeridos constam no guia. **A versão com essas pendências essenciais não está pronta para publicação.**
 
