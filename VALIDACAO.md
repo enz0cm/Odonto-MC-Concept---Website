@@ -1,5 +1,11 @@
 # Validação do site
 
+## Integração da logo e revisão de A Clínica
+
+- A cor nos cantos do JPEG coincide com a do fundo no cabeçalho e no rodapé em Chromium, inclusive sem JavaScript. O arquivo original permanece byte a byte.
+- A seção e sua navegação foram verificadas em 320, 375, 768, 851 e 1440 px. Os dois carrosséis permanecem sincronizados por setas, indicadores e teclado. Os oito ambientes ficam disponíveis sem JavaScript.
+- O acesso à seção pelo link do hero, as animações e o seletor de unidade para o WhatsApp foram exercitados. Os dados estruturados e os dados de contato foram comparados com a versão anterior.
+
 ## Identidade Odonto Martins Castilho
 
 - Chromium em 320, 375, 768, 851 e 1440 px, sem rolagem horizontal. Menu, carrosséis, FAQ, escolha de unidade, retorno de foco e comportamento sem JavaScript verificados.

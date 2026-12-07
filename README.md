@@ -37,7 +37,7 @@ Três escolhas tornam o site específico para esta clínica:
 
 Para editar textos, procure a seção correspondente no HTML. Dados das unidades também aparecem no rodapé, nos links de WhatsApp e no JSON-LD: mantenha todas as ocorrências coerentes. Não acrescente domínio final, URL canônica ou identificadores fictícios.
 
-O atendimento informado é particular, sem convênios, de segunda a sexta-feira, das 8h às 19h. Dr. Claudiney Alves Martins — CRO/SP 104466 e Dra. Tatiana de Castilho — CRO/SP 71223 atendem nas duas unidades. A história confirmada é de **20 anos da clínica**; esse período não descreve a carreira individual dos profissionais.
+O atendimento informado é particular, sem convênios, de segunda a sexta-feira, das 8h às 19h. Dr. Claudiney Alves Martins — CRO/SP 104466 e Dra. Tatiana de Castilho — CRO/SP 71223 atendem nas duas unidades. A clínica tem **mais de 20 anos de história**.
 
 ## Pendências de mídia
 
