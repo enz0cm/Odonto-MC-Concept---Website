@@ -141,8 +141,6 @@
     @keyframes scroll-hint{to{transform:translateY(45px)}}
     .hero-video-toggle{position:absolute;right:1.5rem;top:1.5rem;z-index:4;min-height:44px;padding:.5rem .9rem;background:var(--canvas);color:var(--ink);font-size:.7rem}
     .hero-video-toggle[hidden]{display:none}
-    .photo-label{position:absolute;bottom:6.6rem;right:max(var(--gutter),calc((100% - var(--max))/2));padding:.35rem .65rem;border-radius:.25rem;background:rgba(14,29,39,.84);color:var(--paper);font-size:.69rem;display:none}
-    .hero.has-background:has(.has-media) .photo-label{display:block}
     /* A clínica e a galeria de ambientes. */
     .intro{background:var(--paper);width:100%;padding:clamp(3.5rem,7vw,6.5rem) var(--gutter)}
     .intro-top,.gallery{max-width:var(--max);margin-inline:auto}
@@ -156,104 +154,108 @@
     .intro-text p+p{margin-top:.9rem}
     .intro-text .text-link{margin-top:.55rem;color:var(--ink)}
     .gallery,.gallery-dialog{
-      --viewer-base:#123141;--viewer-matte:#0b2331;--viewer-line:#58808e;
-      --viewer-text:#f4fafb;--viewer-muted:#c7e0e5;--viewer-focus:#8ce5ed;
+      --gallery-edge:#cedfe3;--gallery-glass:rgba(255,255,255,.82);
+      --gallery-highlight:#eef7f8;--gallery-shadow:0 12px 32px rgba(22,58,71,.08);
     }
     .gallery-overview{
-      border-top:1px solid var(--line);padding-block:1.45rem 1.1rem;
+      border-top:1px solid var(--line);padding-block:1.45rem 1.2rem;
       display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
     }
     .gallery-overview h3{font-size:clamp(1.75rem,3.15vw,2.7rem)}
-    .gallery-tabs{display:flex;gap:.28rem;max-width:100%;padding:.25rem;border:1px solid var(--line);border-radius:.65rem;background:var(--canvas)}
+    .gallery-tabs{
+      display:flex;gap:.25rem;max-width:100%;padding:.25rem;border:1px solid var(--gallery-edge);
+      border-radius:2rem;background:linear-gradient(150deg,#fff,var(--gallery-highlight));
+      box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(22,58,71,.05);
+    }
     .gallery-tabs a{
       min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;
-      min-height:46px;padding:.45rem .95rem;border-radius:.4rem;color:var(--ink);
-      font-size:.84rem;font-weight:700;line-height:1.3;text-decoration:none;overflow-wrap:anywhere;
+      min-height:44px;padding:.5rem 1.05rem;border:1px solid transparent;border-radius:1.6rem;
+      color:var(--muted);font-size:.84rem;font-weight:700;line-height:1.32;text-decoration:none;overflow-wrap:anywhere;
     }
-    .gallery-tabs a:hover{background:var(--surface-tint)}
-    .gallery-tabs a[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+    .gallery-tabs a:hover{color:var(--ink);background:var(--gallery-highlight)}
+    .gallery-tabs a[aria-selected="true"]{
+      color:var(--ink);border-color:var(--gallery-edge);background:var(--paper);
+      box-shadow:0 3px 9px rgba(22,58,71,.1);
+    }
     .unit-carousel{
-      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);grid-template-rows:auto 1fr;
-      grid-template-areas:"copy view" "picker view";align-items:start;
-      gap:clamp(1.25rem,3.8vw,3.5rem);padding:clamp(1rem,3.35vw,3rem);
-      background:var(--viewer-base);color:var(--viewer-text);border-radius:1rem;
+      display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);align-items:center;
+      gap:clamp(1.6rem,5vw,5rem);padding:clamp(.85rem,2.25vw,2rem) 0 0;
       scroll-margin-top:1rem;
     }
-    .unit-carousel+.unit-carousel{margin-top:1.25rem}
+    .unit-carousel+.unit-carousel{margin-top:2.5rem}
     .gallery.is-tabbed .unit-carousel{margin-top:0}
-    .unit-carousel[hidden],.gallery-slide[hidden],.gallery-controls[hidden],
-    .gallery-picker[hidden],.gallery-zoom[hidden]{display:none}
-    .unit-carousel :is(a,button):focus-visible,.gallery-dialog .icon-button:focus-visible{outline-color:var(--viewer-focus)}
-    .unit-gallery-copy{grid-area:copy;min-width:0}
+    .unit-carousel[hidden],.gallery-slide[hidden],.gallery-controls[hidden],.gallery-zoom[hidden]{display:none}
+    .unit-gallery-copy{min-width:0;padding-bottom:1rem}
     .unit-gallery-copy h4{
-      margin:0;max-width:11ch;font:400 clamp(2.25rem,4.25vw,4rem)/1.04 var(--display);
+      margin:0;max-width:11ch;font:400 clamp(2.2rem,4.1vw,3.95rem)/1.05 var(--display);
       letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;
     }
-    .unit-gallery-copy address{margin-top:.85rem;font-style:normal;font-size:.78rem;font-weight:700;color:var(--viewer-focus)}
-    .unit-gallery-copy p{margin-top:1.35rem;max-width:37ch;font-size:.94rem;line-height:1.75;color:var(--viewer-muted)}
-    .unit-gallery-link{margin-top:.8rem;color:var(--viewer-text);text-decoration-color:var(--viewer-focus)}
-    .gallery-view{grid-area:view;min-width:0}
-    .gallery-stage,.gallery-dialog-stage{background:var(--viewer-matte);border-radius:.5rem}
-    .gallery-stage{padding:clamp(.3rem,.85vw,.8rem)}
-    .gallery-slide img{width:auto;height:auto;max-width:100%;max-height:42rem;margin-inline:auto;object-fit:contain}
-    .gallery-slide figcaption{padding:.7rem .65rem .9rem;color:var(--viewer-muted);font-size:.83rem}
-    .gallery-slide figcaption strong,.gallery-slide figcaption span{display:block}
-    .gallery-slide figcaption strong{color:var(--viewer-text)}
-    .gallery-slide+.gallery-slide{margin-top:.9rem}
+    .unit-gallery-copy address{margin-top:1rem;font-style:normal;font-size:.84rem;font-weight:700;color:var(--accent)}
+    .unit-gallery-copy p{margin-top:1.2rem;max-width:36ch;font-size:.97rem;line-height:1.75;color:var(--muted)}
+    .unit-gallery-link{margin-top:.85rem}
+    .gallery-view{
+      --gallery-inset:clamp(.5rem,1.4vw,1.15rem);
+      --gallery-image-height:clamp(24rem,40vw,38rem);
+      min-width:0;padding:var(--gallery-inset);border:1px solid var(--gallery-edge);border-radius:1.35rem;
+      background:radial-gradient(ellipse at 16% 0,#fff 0,transparent 52%),
+        radial-gradient(ellipse at 100% 100%,#e2f1f2 0,transparent 60%),#f2f8f9;
+      box-shadow:inset 0 1px 0 #fff,var(--gallery-shadow);
+    }
+    .gallery-stage{display:grid;gap:1rem}
+    .gallery-slide{min-width:0;min-height:0;display:grid;place-items:center}
+    .gallery-slide img{
+      display:block;width:auto;height:auto;max-width:100%;max-height:38rem;object-fit:contain;
+      box-shadow:0 8px 25px rgba(21,52,66,.14);
+    }
+    .gallery-ready .gallery-stage{height:var(--gallery-image-height);grid-template-rows:minmax(0,1fr)}
+    .gallery-ready .gallery-slide img{max-height:var(--gallery-image-height)}
     .gallery-ready .gallery-stage,.gallery-dialog-stage{touch-action:pan-y pinch-zoom}
-    .gallery-ready .gallery-slide{margin:0}
-    .gallery-ready .gallery-slide img{width:100%;height:clamp(28rem,42vw,40rem)}
-    .gallery-ready .gallery-slide figcaption{display:none}
-    .gallery-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem 1.1rem;margin-top:1rem}
-    .gallery-status{flex:1 1 15rem;min-width:0}
-    .gallery-caption{font-size:.96rem;font-weight:700;line-height:1.35}
-    .gallery-detail{margin-top:.28rem;color:var(--viewer-muted);font-size:.81rem;line-height:1.5}
-    .gallery-buttons,.gallery-dialog-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
-    .gallery-count{min-width:4.25rem;text-align:center;color:var(--viewer-muted);font-size:.8rem;font-weight:600}
+    .gallery-controls{display:flex;justify-content:center;margin-top:clamp(.75rem,1.4vw,1rem)}
+    .gallery-buttons{
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.38rem;
+      max-width:100%;padding:.25rem;border:1px solid var(--gallery-edge);border-radius:1.8rem;
+      background:var(--gallery-glass);box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(22,58,71,.08);
+      backdrop-filter:blur(16px) saturate(135%);
+    }
+    .gallery-count{min-width:3.5rem;text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap}
     .gallery-buttons .icon-button,.gallery-dialog .icon-button{
-      flex-shrink:0;border-color:var(--viewer-line);background:transparent;color:var(--viewer-text);
+      flex-shrink:0;border-color:transparent;background:transparent;color:var(--ink);
     }
-    .gallery-buttons .icon-button:hover,.gallery-dialog .icon-button:hover{background:var(--viewer-text);color:var(--ink)}
+    .gallery-buttons .icon-button:hover,.gallery-dialog .icon-button:hover,.gallery-zoom:hover{
+      border-color:transparent;background:var(--surface-tint);color:var(--ink);
+    }
     .gallery-zoom{
-      min-height:44px;padding:.4rem .75rem;margin-left:.2rem;border:1px solid var(--viewer-line);
-      border-radius:.38rem;background:transparent;color:var(--viewer-text);font-size:.79rem;font-weight:700;
+      min-height:44px;padding:.4rem .8rem;border:1px solid transparent;border-radius:1.5rem;
+      background:var(--gallery-highlight);color:var(--ink);font-size:.81rem;font-weight:700;
     }
-    .gallery-zoom:hover{background:var(--viewer-text);color:var(--ink)}
-    .gallery-picker{grid-area:picker;align-self:center;min-width:0}
-    .gallery-picker>p{margin-bottom:.6rem;color:var(--viewer-muted);font-size:.82rem;font-weight:700}
-    .gallery-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
-    .gallery-thumb{
-      display:grid;place-items:center;min-width:0;height:clamp(3.55rem,5.95vw,5.5rem);padding:.22rem;
-      border:2px solid var(--viewer-line);border-radius:.38rem;background:var(--viewer-matte);
-    }
-    .gallery-thumb img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
-    .gallery-thumb:hover,.gallery-thumb[aria-current="true"]{border-color:var(--viewer-focus)}
-    .gallery-thumb[aria-current="true"]{background:var(--viewer-focus)}
     .gallery-dialog{
+      --gallery-dialog-height:min(43rem,max(8rem,calc(100dvh - 10rem)));
       width:min(65rem,calc(100% - 1.25rem));max-height:calc(100dvh - 1.25rem);overflow:auto;
-      border-radius:.7rem;padding:clamp(.7rem,2vw,1.4rem);background:var(--viewer-base);color:var(--viewer-text);
+      border:1px solid var(--gallery-edge);border-radius:1rem;padding:clamp(.65rem,2vw,1.4rem);
+      background:#f8fbfc;color:var(--ink);box-shadow:0 18px 55px rgba(15,39,52,.22);
     }
-    .gallery-dialog::backdrop{background:rgba(8,24,35,.91)}
-    .gallery-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
-    .gallery-dialog-heading p{font-size:.75rem;color:var(--viewer-muted)}
-    .gallery-dialog h2{font:600 .99rem/1.35 var(--body);padding:0;max-width:none}
-    .gallery-dialog-stage{padding:.25rem}
-    .gallery-dialog img{width:100%;height:min(44rem,calc(100dvh - 11rem));object-fit:contain}
-    .gallery-dialog-buttons{justify-content:center;margin-top:.7rem}
-    @media(max-width:900px){
-      .unit-carousel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"copy" "view" "picker"}
+    .gallery-dialog::backdrop{background:rgba(14,35,45,.61);backdrop-filter:blur(5px)}
+    .gallery-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+    .gallery-dialog h2{font:600 .98rem/1.35 var(--body);padding:0;max-width:none}
+    .gallery-dialog-stage{
+      height:var(--gallery-dialog-height);display:grid;grid-template-rows:minmax(0,1fr);
+      place-items:center;background:var(--gallery-highlight);
+    }
+    .gallery-dialog img{width:auto;height:auto;max-width:100%;max-height:var(--gallery-dialog-height);object-fit:contain}
+    .gallery-dialog-buttons{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.6rem}
+    @media(max-width:850px){
+      .unit-carousel{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+      .unit-gallery-copy{padding-bottom:0}
       .unit-gallery-copy h4{max-width:none;text-wrap:initial}
-      .unit-gallery-copy p{max-width:58ch;margin-top:1rem}
-      .gallery-ready .gallery-slide img{height:min(65svh,107vw)}
-      .gallery-thumbs{grid-template-columns:repeat(7,minmax(0,1fr))}
+      .unit-gallery-copy p{max-width:56ch;margin-top:.85rem}
+      .gallery-view{--gallery-image-height:min(65svh,105vw)}
     }
     @media(max-width:530px){
       .gallery-tabs{width:100%}
       .gallery-tabs a{flex:1;padding-inline:.35rem}
-      .gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
-      .gallery-buttons{gap:.3rem}
+      .gallery-buttons{gap:.14rem}
       .gallery-buttons .gallery-count{min-width:3rem}
-      .gallery-zoom{padding-inline:.6rem;margin-left:0}
+      .gallery-zoom{padding-inline:.7rem}
     }
     .team-person .media-placeholder{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;overflow:hidden;background:linear-gradient(145deg,#BED9E3,#EDF4F6)}
     .portrait-art{position:absolute;inset:12% -50% -35% 15%;border:1px solid #1A354844;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 20px #FFFFFF33}
@@ -279,7 +281,6 @@
       }
       .hero-copy{width:min(620px,calc(100% - var(--gutter)*2))}
       .hero-copy h1{font-size:clamp(3.1rem,7.5vw,4.5rem)}
-      .photo-label{top:.9rem;bottom:auto;right:var(--gutter)}
     }
     @media(max-width:600px){
       .hero-copy>.eyebrow{font-size:.55rem;letter-spacing:.11em;margin-bottom:1.8rem;gap:.75rem}
@@ -322,14 +323,13 @@
     </div>
   </header>
   <main id="conteudo">
-    <section class="hero has-background" id="inicio" aria-labelledby="hero-title">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-photo" aria-hidden="true">
           <div class="media-slot has-media" data-media="hero">
             <img src="assets/images/jardim-consorcio/recepcao.webp" alt="" width="1200" height="1600" fetchpriority="high" decoding="async">
           </div>
         </div>
-        <p class="photo-label">Recepção · Jardim Consórcio</p>
         <div class="hero-copy">
           <p class="eyebrow">Odontologia · Duas unidades em São Paulo</p>
           <h1 id="hero-title"><span class="hero-line">O seu sorriso.</span><span class="hero-line">A sua história.</span><span class="hero-line accent">O nosso cuidado.</span></h1>
@@ -368,46 +368,35 @@
           <div class="unit-gallery-copy">
             <h4 id="gallery-jardim-title">Jardim Consórcio</h4>
             <address>Av. João Peixoto Viegas, 540</address>
-            <p>A recepção com painel de madeira recebe quem chega à unidade. Pelas janelas, a luz natural entra nas salas de espera e nos consultórios. Da escada envidraçada, dá para ver a vegetação ao redor da clínica.</p>
+            <p>No Jardim Consórcio, a unidade reúne recepção, salas de espera e dois consultórios. Você pode agendar uma primeira avaliação ou conversar com a equipe sobre a continuidade de um tratamento.</p>
             <a class="text-link unit-gallery-link" href="#jardim-consorcio">Ver endereço e rota <span class="arrow" aria-hidden="true">↓</span></a>
           </div>
           <div class="gallery-view">
             <div class="gallery-stage" id="gallery-jardim">
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/escada-jardim.webp">
-                <img src="assets/images/jardim-consorcio/escada-jardim.webp" alt="Escada de madeira com guarda-corpo de vidro, flores e vista para o jardim, na unidade Jardim Consórcio." width="1200" height="1600" loading="lazy" decoding="async">
-                <figcaption><strong>Escada e jardim</strong><span>O guarda-corpo de vidro deixa à vista as plantas e a luz das janelas ao longo da escada.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/recepcao.webp">
-                <img src="assets/images/jardim-consorcio/recepcao.webp" alt="Balcão branco e painel de madeira com a marca Odonto Martins Castilho, na unidade Jardim Consórcio." width="1200" height="1600" loading="lazy" decoding="async">
-                <figcaption><strong>Recepção</strong><span>O balcão claro fica diante do painel de madeira com a marca da clínica, ao lado da janela.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/espera-parede-azul.webp">
-                <img src="assets/images/jardim-consorcio/espera-parede-azul.webp" alt="Sofá branco e poltronas claras junto à parede azul, na unidade Jardim Consórcio." width="1200" height="1600" loading="lazy" decoding="async">
-                <figcaption><strong>Sala de espera</strong><span>Um sofá claro e duas poltronas compõem a sala junto à parede azul e à janela.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/espera-poltronas.webp">
-                <img src="assets/images/jardim-consorcio/espera-poltronas.webp" alt="Poltronas escuras e mesa de vidro perto das janelas, na unidade Jardim Consórcio." width="1200" height="1600" loading="lazy" decoding="async">
-                <figcaption><strong>Sala de espera com poltronas</strong><span>As poltronas escuras ficam ao redor da mesa de vidro, perto das janelas com persianas.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/consultorio-bancada-dupla.webp">
-                <img src="assets/images/jardim-consorcio/consultorio-bancada-dupla.webp" alt="Cadeira odontológica e bancada branca com duas cubas, na unidade Jardim Consórcio." width="1600" height="1200" loading="lazy" decoding="async">
-                <figcaption><strong>Consultório com bancada dupla</strong><span>A bancada branca com duas cubas acompanha uma das paredes do consultório.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/consultorio-janelas.webp">
-                <img src="assets/images/jardim-consorcio/consultorio-janelas.webp" alt="Cadeira odontológica bege entre duas janelas, na unidade Jardim Consórcio." width="1200" height="1600" loading="lazy" decoding="async">
-                <figcaption><strong>Consultório com luz natural</strong><span>A cadeira odontológica bege fica entre duas janelas que iluminam o consultório.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/sala-de-atendimento.webp">
-                <img src="assets/images/jardim-consorcio/sala-de-atendimento.webp" alt="Mesa branca com monitor e quadro de um sorriso com aparelho ao fundo, na unidade Jardim Consórcio." width="1600" height="1200" loading="lazy" decoding="async">
-                <figcaption><strong>Sala de atendimento</strong><span>Mesa branca, poltronas claras e um quadro de um sorriso compõem a sala.</span></figcaption>
-              </figure>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/escada-jardim.webp" alt="Escada com vista para o jardim do Jardim Consórcio" width="1200" height="1600" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/recepcao.webp" alt="Recepção do Jardim Consórcio" width="1200" height="1600" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/espera-parede-azul.webp" alt="Sala de espera do Jardim Consórcio" width="1200" height="1600" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/espera-poltronas.webp" alt="Segunda sala de espera do Jardim Consórcio" width="1200" height="1600" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/consultorio-bancada-dupla.webp" alt="Consultório 1 do Jardim Consórcio" data-room="Consultório 1" width="1600" height="1200" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/consultorio-janelas.webp" alt="Consultório 2 do Jardim Consórcio" data-room="Consultório 2" width="1200" height="1600" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/jardim-consorcio/sala-de-atendimento.webp" alt="Sala de atendimento do Jardim Consórcio" width="1600" height="1200" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="gallery-controls" hidden>
-              <div class="gallery-status" aria-live="polite" aria-atomic="true">
-                <p class="gallery-caption" data-gallery-caption></p>
-                <p class="gallery-detail" data-gallery-detail></p>
-                <span class="sr-only" data-gallery-announcement></span>
-              </div>
+              <p class="sr-only" aria-live="polite" aria-atomic="true" data-gallery-announcement></p>
               <div class="gallery-buttons" role="group" aria-label="Navegação da galeria de Jardim Consórcio">
                 <button class="icon-button" type="button" data-gallery-prev aria-label="Foto anterior de Jardim Consórcio" aria-controls="gallery-jardim">←</button>
                 <span class="gallery-count" data-gallery-count aria-hidden="true"></span>
@@ -416,43 +405,31 @@
               </div>
             </div>
           </div>
-          <div class="gallery-picker" hidden>
-            <p id="miniaturas-jardim">Escolha uma foto</p>
-            <div class="gallery-thumbs" role="group" aria-labelledby="miniaturas-jardim"></div>
-          </div>
         </section>
         <section class="unit-carousel" id="espacos-yervant" aria-labelledby="gallery-yervant-title">
           <div class="unit-gallery-copy">
             <h4 id="gallery-yervant-title">Yervant Kissajikian</h4>
             <address>Av. Yervant Kissajikian, 3058 · Americanópolis</address>
-            <p>Na unidade de Americanópolis, a sala de espera com bancada de café fica ao lado da recepção. O corredor leva aos consultórios, entre eles o de parede azul e o de parede cinza, ambos com cadeiras turquesa.</p>
+            <p>A unidade de Americanópolis oferece atendimento odontológico particular. Nos consultórios, a equipe avalia a saúde bucal, orienta sobre as opções de tratamento e acompanha os retornos.</p>
             <a class="text-link unit-gallery-link" href="#yervant-kissajikian">Ver endereço e rota <span class="arrow" aria-hidden="true">↓</span></a>
           </div>
           <div class="gallery-view">
             <div class="gallery-stage" id="gallery-yervant">
-              <figure class="gallery-slide" data-thumbnail="assets/images/yervant-kissajikian/miniaturas/consultorio-parede-azul.webp">
-                <img src="assets/images/yervant-kissajikian/consultorio-parede-azul.webp" alt="Cadeira odontológica turquesa, persianas e bancada junto à parede azul, na unidade Yervant Kissajikian." width="1086" height="1448" loading="lazy" decoding="async">
-                <figcaption><strong>Consultório com parede azul</strong><span>A parede azul fica atrás da bancada, com a cadeira turquesa próxima à janela.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/yervant-kissajikian/miniaturas/recepcao-corredor.webp">
-                <img src="assets/images/yervant-kissajikian/recepcao-corredor.webp" alt="Balcão da recepção ao lado do corredor dos consultórios, na unidade Yervant Kissajikian." width="1086" height="1448" loading="lazy" decoding="async">
-                <figcaption><strong>Recepção e corredor</strong><span>O balcão fica ao lado do corredor que dá acesso aos consultórios.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/yervant-kissajikian/miniaturas/sala-de-espera.webp">
-                <img src="assets/images/yervant-kissajikian/sala-de-espera.webp" alt="Cadeiras bege e bancada com café junto à parede lilás, na unidade Yervant Kissajikian." width="1086" height="1448" loading="lazy" decoding="async">
-                <figcaption><strong>Sala de espera</strong><span>A parede lilás marca a sala de espera, com cadeiras bege e bancada de café.</span></figcaption>
-              </figure>
-              <figure class="gallery-slide" data-thumbnail="assets/images/yervant-kissajikian/miniaturas/consultorio-parede-cinza.webp">
-                <img src="assets/images/yervant-kissajikian/consultorio-parede-cinza.webp" alt="Cadeira odontológica turquesa ao lado da bancada com fundo cinza, na unidade Yervant Kissajikian." width="1122" height="1402" loading="lazy" decoding="async">
-                <figcaption><strong>Consultório com parede cinza</strong><span>O consultório tem cadeira turquesa, bancada junto à parede cinza e blocos de vidro.</span></figcaption>
-              </figure>
+              <div class="gallery-slide">
+                <img src="assets/images/yervant-kissajikian/consultorio-parede-azul.webp" alt="Consultório 1 de Yervant Kissajikian" data-room="Consultório 1" width="1086" height="1448" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/yervant-kissajikian/recepcao-corredor.webp" alt="Recepção de Yervant Kissajikian" width="1086" height="1448" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/yervant-kissajikian/sala-de-espera.webp" alt="Sala de espera de Yervant Kissajikian" width="1086" height="1448" loading="lazy" decoding="async">
+              </div>
+              <div class="gallery-slide">
+                <img src="assets/images/yervant-kissajikian/consultorio-parede-cinza.webp" alt="Consultório 2 de Yervant Kissajikian" data-room="Consultório 2" width="1122" height="1402" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="gallery-controls" hidden>
-              <div class="gallery-status" aria-live="polite" aria-atomic="true">
-                <p class="gallery-caption" data-gallery-caption></p>
-                <p class="gallery-detail" data-gallery-detail></p>
-                <span class="sr-only" data-gallery-announcement></span>
-              </div>
+              <p class="sr-only" aria-live="polite" aria-atomic="true" data-gallery-announcement></p>
               <div class="gallery-buttons" role="group" aria-label="Navegação da galeria de Yervant Kissajikian">
                 <button class="icon-button" type="button" data-gallery-prev aria-label="Foto anterior de Yervant Kissajikian" aria-controls="gallery-yervant">←</button>
                 <span class="gallery-count" data-gallery-count aria-hidden="true"></span>
@@ -460,10 +437,6 @@
                 <button class="gallery-zoom" type="button" data-gallery-zoom aria-haspopup="dialog" aria-controls="gallery-dialog" hidden>Ampliar foto</button>
               </div>
             </div>
-          </div>
-          <div class="gallery-picker" hidden>
-            <p id="miniaturas-yervant">Escolha uma foto</p>
-            <div class="gallery-thumbs" role="group" aria-labelledby="miniaturas-yervant"></div>
           </div>
         </section>
       </div>
@@ -570,10 +543,7 @@
 
   <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
     <div class="gallery-dialog-head">
-      <div class="gallery-dialog-heading">
-        <p id="gallery-dialog-unit"></p>
-        <h2 id="gallery-dialog-title">Foto do ambiente</h2>
-      </div>
+      <h2 id="gallery-dialog-title">Fotos da unidade</h2>
       <form method="dialog"><button class="icon-button" type="submit" aria-label="Fechar foto" autofocus>×</button></form>
     </div>
     <div class="gallery-dialog-stage">
@@ -651,7 +621,6 @@
 
       const photoDialog = document.getElementById('gallery-dialog');
       const photoDialogTitle = document.getElementById('gallery-dialog-title');
-      const photoDialogUnit = document.getElementById('gallery-dialog-unit');
       const photoDialogCount = document.getElementById('gallery-dialog-count');
       const enlargedPhoto = document.getElementById('gallery-dialog-image');
       let activeViewer;
@@ -695,70 +664,38 @@
       document.querySelectorAll('.unit-carousel').forEach(panel => {
         const stage = panel.querySelector('.gallery-stage');
         const unit = panel.querySelector('h4').textContent;
-        const slides = [...stage.querySelectorAll('.gallery-slide')].map(figure => ({
-          figure,
-          photo: figure.querySelector('img'),
-          title: figure.querySelector('figcaption strong').textContent,
-          detail: figure.querySelector('figcaption span').textContent,
-        }));
+        const slides = [...stage.querySelectorAll('.gallery-slide')];
         if (!slides.length) return;
 
         const controls = panel.querySelector('.gallery-controls');
-        const caption = panel.querySelector('[data-gallery-caption]');
-        const detail = panel.querySelector('[data-gallery-detail]');
         const count = panel.querySelector('[data-gallery-count]');
         const announcement = panel.querySelector('[data-gallery-announcement]');
         const zoom = panel.querySelector('[data-gallery-zoom]');
-        const picker = panel.querySelector('.gallery-picker');
-        const thumbnails = panel.querySelector('.gallery-thumbs');
         let index = 0;
         const position = () => `${index + 1} de ${slides.length}`;
+        const currentPhoto = () => slides[index].querySelector('img');
 
         const updateExpanded = () => {
-          const slide = slides[index];
-          enlargedPhoto.src = slide.photo.currentSrc || slide.photo.src;
-          enlargedPhoto.alt = slide.photo.alt;
-          photoDialogTitle.textContent = slide.title;
-          photoDialogUnit.textContent = unit;
+          const photo = currentPhoto();
+          enlargedPhoto.src = photo.currentSrc || photo.src;
+          enlargedPhoto.alt = photo.alt;
+          photoDialogTitle.textContent = photo.dataset.room || unit;
           photoDialogCount.textContent = `Foto ${position()}`;
         };
 
-        const showPhoto = next => {
-          index = (next + slides.length) % slides.length;
-          slides.forEach((slide, i) => {
-            slide.figure.hidden = i !== index;
-            buttons[i].setAttribute('aria-current', String(i === index));
-          });
-          const current = slides[index];
-          caption.textContent = current.title;
-          detail.textContent = current.detail;
+        const showPhoto = () => {
+          slides.forEach((slide, i) => { slide.hidden = i !== index; });
           count.textContent = position();
-          announcement.textContent = `Foto ${position()}`;
+          announcement.textContent = `${currentPhoto().alt}. Foto ${position()}.`;
           if (photoDialog.open && activeViewer?.zoom === zoom) updateExpanded();
         };
         const advance = direction => {
           if (slides.length < 2) return;
-          slides[index].figure.getAnimations?.().forEach(animation => animation.cancel());
-          showPhoto(index + direction);
-          motion(slides[index].figure, [{ opacity: .4 }, { opacity: 1 }], { duration: 230 });
+          slides[index].getAnimations?.().forEach(animation => animation.cancel());
+          index = (index + direction + slides.length) % slides.length;
+          showPhoto();
+          motion(slides[index], [{ opacity: .45 }, { opacity: 1 }], { duration: 220 });
         };
-
-        const buttons = slides.map((slide, i) => {
-          const button = document.createElement('button');
-          const thumb = document.createElement('img');
-          button.className = 'gallery-thumb';
-          button.type = 'button';
-          button.setAttribute('aria-label', `Ver foto ${i + 1}: ${slide.title}`);
-          button.setAttribute('aria-controls', stage.id);
-          thumb.src = slide.figure.dataset.thumbnail || slide.photo.src;
-          thumb.alt = '';
-          thumb.loading = 'lazy';
-          thumb.decoding = 'async';
-          button.append(thumb);
-          button.addEventListener('click', () => showPhoto(i));
-          thumbnails.append(button);
-          return button;
-        });
 
         panel.querySelector('[data-gallery-prev]').addEventListener('click', () => advance(-1));
         panel.querySelector('[data-gallery-next]').addEventListener('click', () => advance(1));
@@ -773,9 +710,8 @@
           });
         }
 
-        showPhoto(0);
+        showPhoto();
         controls.hidden = false;
-        picker.hidden = false;
         panel.classList.add('gallery-ready');
       });
 
@@ -837,10 +773,7 @@
       const heroSlot = document.querySelector('[data-media="hero"]');
       const videoToggle = document.querySelector('.hero-video-toggle');
       let backgroundVideo = null;
-      const markLoaded = slot => {
-        slot.classList.add('has-media');
-        if (slot === heroSlot) hero.classList.add('has-background');
-      };
+      const markLoaded = slot => slot.classList.add('has-media');
       const insertImage = slot => {
         const item = MEDIA[slot.dataset.media]; if (!item) return;
         slot.style.setProperty('--position', item.position || '50% 50%');
@@ -851,8 +784,6 @@
           return;
         }
         const source = item.src || item.poster; if (!source) return;
-        // Reservar a composição final antes de a foto carregar evita mudança tardia de layout.
-        if (slot === heroSlot) hero.classList.add('has-background');
         const image = new Image(); image.alt = item.alt; image.decoding = 'async';
         image.loading = slot === heroSlot ? 'eager' : 'lazy';
         if (slot === heroSlot) image.setAttribute('fetchpriority', 'high');

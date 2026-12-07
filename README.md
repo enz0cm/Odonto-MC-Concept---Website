@@ -20,7 +20,7 @@ O conteúdo e as fontes locais podem ser usados sem internet. WhatsApp, Instagra
 
 ## Direção visual e experiência
 
-Base azul-clara `#F2F8F9`, azul-marinho `#1A3548` e turquesa `#087382`, inspirados na logo. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. O turquesa aparece nos botões, indicadores e detalhes de interação. O hero usa a fotografia da recepção do Jardim Consórcio, com enquadramento responsivo e gradiente para a leitura. Em A Clínica, cada unidade tem apresentação própria e uma galeria com fotos inteiras, miniaturas, setas, gesto de deslizar e ampliação navegável.
+Base azul-clara `#F2F8F9`, azul-marinho `#1A3548` e turquesa `#087382`, inspirados na logo. Títulos em Fraunces, leitura em Manrope, com alternativas do sistema. A composição usa espaço em branco, seções editoriais e áreas de mídia com proporções definidas. O turquesa aparece nos botões, indicadores e detalhes de interação. O hero usa a fotografia da recepção do Jardim Consórcio, com enquadramento responsivo e gradiente para a leitura. Em A Clínica, cada unidade tem apresentação própria e uma galeria com fotos inteiras, setas, gesto de deslizar e ampliação navegável.
 
 Três escolhas tornam o site específico para esta clínica:
 

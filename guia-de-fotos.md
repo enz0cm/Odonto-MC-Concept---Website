@@ -13,27 +13,23 @@ As fotografias estão em `assets/images/jardim-consorcio/` e `assets/images/yerv
 
 ## Atualizar uma galeria
 
-No `index.html`, cada unidade tem uma seção `.unit-carousel` identificada pelo título. Adicione ou substitua uma figura no `.gallery-stage` da unidade correspondente. A ordem das figuras define a sequência e o contador. O título e a descrição são lidos do `figcaption`.
+Cada unidade tem uma seção `.unit-carousel` no `index.html`. Adicione ou substitua um item `.gallery-slide` dentro da `.gallery-stage` da unidade correspondente. A ordem dos itens define a sequência e o contador.
 
 ```html
-<figure class="gallery-slide" data-thumbnail="assets/images/jardim-consorcio/miniaturas/recepcao.webp">
-  <img src="assets/images/jardim-consorcio/recepcao.webp"
-       alt="Balcão branco e painel de madeira com a marca Odonto Martins Castilho, na unidade Jardim Consórcio."
+<div class="gallery-slide">
+  <img src="assets/images/jardim-consorcio/consultorio-janelas.webp"
+       alt="Consultório 2 do Jardim Consórcio" data-room="Consultório 2"
        width="1200" height="1600" loading="lazy" decoding="async">
-  <figcaption>
-    <strong>Recepção</strong>
-    <span>O balcão claro fica diante do painel de madeira, ao lado da janela.</span>
-  </figcaption>
-</figure>
+</div>
 ```
 
-Use as dimensões reais do arquivo, texto alternativo descritivo e uma legenda que ajude a identificar o ambiente. A foto fica inteira na página e na ampliação, mantendo a proporção original. Para a seleção direta, gere uma miniatura WebP proporcional de até 210 px no lado maior e informe o caminho em `data-thumbnail`.
+Use as dimensões reais do arquivo. O texto alternativo identifica o ambiente para leitores de tela. Nos consultórios, `data-room` fornece o título curto da janela de ampliação. As imagens mantêm as proporções originais na página e na ampliação.
 
-As abas alternam entre as unidades e guardam a última foto vista em cada uma. Setas, teclado e gesto horizontal funcionam no painel e na ampliação. Sem JavaScript, os links levam a cada unidade e todas as figuras aparecem em sequência.
+As abas alternam entre as unidades e guardam a última foto vista em cada uma. Setas, teclado e gesto horizontal funcionam no painel e na ampliação. Sem JavaScript, os links levam a cada unidade e as imagens aparecem em sequência.
 
 ## Hero
 
-A fotografia fica no elemento `img` de `[data-media="hero"]`. A recepção da unidade Jardim Consórcio aparece à direita em telas largas e acima do texto em telas estreitas. As regras de `--hero-position` controlam cada enquadramento. Ajuste a legenda e o gradiente ao trocar a foto. Mantenha `fetchpriority="high"`, as dimensões reais e a carga imediata.
+A fotografia fica no elemento `img` de `[data-media="hero"]`. A recepção da unidade Jardim Consórcio aparece à direita em telas largas e acima do texto em telas estreitas. As regras de `--hero-position` controlam cada enquadramento. Ajuste o gradiente ao trocar a foto. Mantenha `fetchpriority="high"`, as dimensões reais e a carga imediata.
 
 Se houver vídeo da unidade, guarde-o em `assets/videos/` e cadastre o caminho em `MEDIA.hero.video`. A fotografia do HTML funciona como capa e alternativa estática. O código já prevê reprodução muda em loop e controle de pausar ou retomar. O vídeo só inicia com a foto carregada, quando o hero está visível e com movimento reduzido desativado.
 

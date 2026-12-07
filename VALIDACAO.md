@@ -1,5 +1,11 @@
 # Validação do site
 
+## Galeria em fundo claro
+
+- As 11 fotos foram conferidas inteiras na página e na ampliação em 320, 390, 768 e 1440 px. Foram verificadas a proporção, as bordas da área de exibição e a separação dos controles.
+- Abas, contadores, teclado, gesto horizontal no celular, ampliação e retorno de foco passaram na verificação. As 11 fotos continuam disponíveis com JavaScript desativado.
+- A área de fotos fica livre de legendas e miniaturas. O visualizador usa os nomes Consultório 1 e Consultório 2 para identificar os consultórios.
+
 ## Apresentação da clínica e galeria com miniaturas
 
 - Conferidas as 11 fotos em tamanho inteiro, incluindo retratos e paisagens, na galeria e no visualizador ampliado. As imagens em tamanho original permanecem idênticas aos arquivos WebP da entrega anterior.
