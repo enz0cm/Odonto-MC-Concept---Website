@@ -89,6 +89,10 @@
     .map-panel:focus-within{outline:2px solid var(--canvas);outline-offset:4px}
     .team-person{align-items:center}
     .team-person .cro{padding-bottom:.2rem}
+    .team-list{align-items:start}
+    .team-bio{grid-column:1/-1;border-top:1px solid var(--line)}
+    .team-bio summary{min-height:48px;padding:.65rem 0;font-weight:700}
+    .team-bio p{padding:0 0 .85rem;font-size:.9rem;line-height:1.75}
     @media(hover:hover) and (pointer:fine){
       .button:hover{transform:translateY(-2px)}
       .button:hover .arrow{transform:translate(2px,-2px)}
@@ -472,10 +476,26 @@
     </section>
 
     <section class="team wrap" id="equipe" aria-labelledby="team-title">
-      <div class="team-heading"><div><p class="eyebrow section-kicker">Quem cuida de você</p><h2 id="team-title">Cuidado tem nome.<br>E começa na escuta.</h2></div><p>Conheça os profissionais da Odonto Martins Castilho. Dr. Claudiney e Dra. Tatiana atendem nas duas unidades.</p></div>
+      <div class="team-heading"><div><p class="eyebrow section-kicker">Quem cuida de você</p><h2 id="team-title">Cuidado tem nome.<br>E começa na escuta.</h2></div><p>Conheça a trajetória, a formação e o jeito de atender de cada dentista.</p></div>
       <div class="team-list">
-        <article class="team-person"><div class="media-slot" data-media="claudiney"><div class="media-placeholder"><span class="portrait-art" aria-hidden="true"></span></div></div><div><h3>Dr. Claudiney<br>Alves Martins</h3><p class="cro">CRO/SP 104466</p></div></article>
-        <article class="team-person"><div class="media-slot" data-media="tatiana"><div class="media-placeholder"><span class="portrait-art" aria-hidden="true"></span></div></div><div><h3>Dra. Tatiana<br>de Castilho</h3><p class="cro">CRO/SP 71223</p></div></article>
+        <article class="team-person">
+          <div class="media-slot" data-media="claudiney"><div class="media-placeholder"><span class="portrait-art" aria-hidden="true"></span></div></div>
+          <div><h3>Dr. Claudiney<br>Alves Martins</h3><p class="cro">CRO/SP 104466</p></div>
+          <details class="team-bio">
+            <summary>Conheça o Dr. Claudiney</summary>
+            <p>O Dr. Claudiney atua como dentista desde 2011 e é especialista em Implantodontia. Para ele, a qualidade de um tratamento também passa pela confiança que se constrói com o paciente ao longo do tempo.</p>
+            <p>No consultório, valoriza a conversa franca e o tempo para ouvir. Quer que cada pessoa se sinta à vontade para falar das suas preocupações e saiba que pode contar com ele durante o tratamento e nos retornos.</p>
+          </details>
+        </article>
+        <article class="team-person">
+          <div class="media-slot" data-media="tatiana"><div class="media-placeholder"><span class="portrait-art" aria-hidden="true"></span></div></div>
+          <div><h3>Dra. Tatiana<br>de Castilho</h3><p class="cro">CRO/SP 71223</p></div>
+          <details class="team-bio">
+            <summary>Conheça a Dra. Tatiana</summary>
+            <p>A Dra. Tatiana fundou o consultório em 2001. Desde então, atua em clínica geral, harmonização orofacial e atendimento odontológico infantil. É especialista em Ortodontia e em Radiologia pela USP e é Invisalign Doctor.</p>
+            <p>No atendimento, valoriza a escuta e o cuidado com cada paciente. Seu compromisso é explicar as opções com clareza e acompanhar de perto cada etapa do tratamento.</p>
+          </details>
+        </article>
       </div>
     </section>
 
